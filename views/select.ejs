@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G2G Clone Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #111827;
+            --surface2: #1f2937;
+            --border: rgba(148, 163, 184, 0.18);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-dark: #0ea5e9;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.14), transparent 25%),
+                        radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.12), transparent 22%),
+                        var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+        }
+        a { text-decoration: none; }
+
+        .navbar-custom {
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            padding: 18px 0;
+        }
+
+        .logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .logo .brand {
+            color: var(--accent);
+        }
+
+        .hero {
+            padding: 60px 0 40px;
+        }
+
+        .hero-card {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+        }
+
+        .hero-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(2.5rem, 3vw, 4rem);
+            line-height: 1.05;
+            margin: 0 0 18px;
+        }
+        .hero-title .accent { color: var(--accent); }
+        .hero-text { color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 650px; }
+        .btn-accent {
+            background: linear-gradient(135deg, #38bdf8, #7c3aed);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-weight: 600;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .btn-accent:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 40px rgba(56, 189, 248, 0.16);
+        }
+
+        .product-card {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            overflow: hidden;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 60px rgba(15, 23, 42, 0.35);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-body {
+            padding: 24px;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .product-text {
+            color: var(--muted);
+            font-size: 0.95rem;
+            min-height: 72px;
+            margin-bottom: 16px;
+        }
+
+        .price-tag {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .product-actions {
+            display: grid;
+            gap: 10px;
+        }
+
+        .btn-outline-light {
+            color: #fff;
+            border-color: rgba(255,255,255,0.12);
+        }
+        .btn-outline-light:hover {
+            border-color: rgba(56,189,248,0.5);
+            background: rgba(56,189,248,0.08);
+        }
+
+        .chat-widget {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: min(380px, calc(100vw - 32px));
+            z-index: 1200;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .chat-toggle-button {
+            width: 100%;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 18px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 16px 36px rgba(56, 189, 248, 0.22);
+        }
+
+        .chat-box {
+            display: none;
+            flex-direction: column;
+            background: rgba(15, 23, 42, 0.98);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+            margin-top: 12px;
+        }
+
+        .chat-box.open {
+            display: flex;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 18px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        .chat-header-title {
+            font-weight: 700;
+            color: white;
+        }
+
+        .chat-header small {
+            display: block;
+            color: var(--muted);
+            margin-top: 4px;
+            font-size: 0.86rem;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 18px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            max-width: 100%;
+            line-height: 1.6;
+            padding: 12px 14px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+        }
+
+        .chat-message.user {
+            background: rgba(56, 189, 248, 0.14);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .chat-message.bot {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            align-self: flex-start;
+        }
+
+        .chat-quick-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            padding: 0 18px 14px;
+        }
+
+        .chat-quick-button {
+            border: none;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.08);
+            color: white;
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 10px;
+            padding: 14px 18px 18px;
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        .chat-actions input {
+            flex: 1;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 14px;
+            background: rgba(255,255,255,0.06);
+            color: white;
+            padding: 12px 14px;
+        }
+
+        .chat-actions button {
+            border: none;
+            border-radius: 14px;
+            background: var(--accent);
+            color: white;
+            padding: 12px 16px;
+            cursor: pointer;
+        }
+
+        .chat-actions input::placeholder {
+            color: rgba(226, 232, 240, 0.65);
+        }
+
+        .search-input {
+            min-width: 280px;
+            border-radius: 999px;
+            padding-left: 18px;
+            background: rgba(15,23,42,0.95);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.22);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.7);
+            opacity: 1;
+        }
+
+        .hero-title,
+        .hero-text,
+        .section-heading,
+        .footer-title,
+        .contact-text,
+        .contact-link,
+        .footer-bottom {
+            color: #ffffff;
+        }
+
+        .section-heading {
+            font-size: 1.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .section-text {
+            color: rgba(255,255,255,0.72);
+        }
+
+        .cart-toggle {
+            position: fixed;
+            top: 50%;
+            right: 24px;
+            transform: translateY(-50%);
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            box-shadow: 0 20px 40px rgba(56,189,248,0.24);
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #ef4444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 380px;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.98);
+            border-left: 1px solid rgba(148,163,184,0.12);
+            transition: right 0.28s ease;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 24px;
+            border-bottom: 1px solid rgba(148,163,184,0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .cart-close {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(148,163,184,0.12);
+            padding-bottom: 16px;
+        }
+
+        .cart-item img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .cart-item-price {
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .cart-quantity button {
+            border: none;
+            background: rgba(255,255,255,0.08);
+            color: var(--text);
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            margin-left: auto;
+            border: none;
+            background: #dc2626;
+            color: white;
+            border-radius: 10px;
+            padding: 6px 10px;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            padding: 24px;
+            border-top: 1px solid rgba(148,163,184,0.12);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: var(--muted);
+            padding: 40px 20px;
+        }
+
+        .contact-footer {
+            background: rgba(10, 18, 39, 0.95);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: #fff;
+        }
+
+        .footer-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 28px;
+        }
+
+        .footer-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 18px;
+        }
+
+        .contact-text {
+            color: rgba(255,255,255,0.78);
+            line-height: 1.8;
+        }
+
+        .footer-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-list li {
+            margin-bottom: 10px;
+        }
+
+        .contact-link {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .contact-link:hover {
+            color: #38bdf8;
+        }
+
+        .social-links {
+            gap: 10px;
+        }
+
+        .social-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 44px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .social-badge:hover {
+            background: rgba(56,189,248,0.18);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            background: rgba(255,255,255,0.04);
+            color: rgba(255,255,255,0.68);
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .trending-section {
+            background: rgba(15, 23, 42, 0.7);
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        .trending-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .trending-card {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .trending-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.12);
+        }
+
+        .trending-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .trending-card h4 {
+            color: #f8fafc;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .trending-card p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .trending-link {
+            color: #38bdf8;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .trending-link:hover {
+            color: #0ea5e9;
+        }
+
+        .commission-banner {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(168, 85, 247, 0.1));
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        .commission-content {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .commission-text h2 {
+            color: #f8fafc;
+            font-size: 2rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .commission-text p {
+            color: #94a3b8;
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .commission-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 24px;
+        }
+
+        .commission-list li {
+            color: #f8fafc;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .commission-list .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .security-banner {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(56, 189, 248, 0.08));
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+            margin-top: 40px;
+        }
+
+        .security-content {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .security-left h2 {
+            color: #f8fafc;
+            font-size: 2rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .security-left p {
+            color: #94a3b8;
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .security-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+        }
+
+        .feature-item span:last-child {
+            color: #f8fafc;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding-top: 40px; }
+            .cart-sidebar {
+                width: 100%;
+            }
+            .cart-toggle {
+                right: 16px;
+            }
+            .commission-content,
+            .security-content {
+                grid-template-columns: 1fr;
+            }
+            .commission-text h2,
+            .security-left h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="logo" href="/">
+                G2G <span class="brand">Clone</span>
+            </a>
+            <button class="navbar-toggler btn btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <div class="ms-auto d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2 w-100">
+                    <form class="d-flex w-100 me-md-3" action="/" method="GET">
+                        <input class="form-control search-input text-white border-0" type="search" name="q" value="<%= query || '' %>" placeholder="Search account..." aria-label="Search">
+                        <button class="btn btn-outline-light ms-2" type="submit">Search</button>
+                    </form>
+                    <% if (account) { %>
+                        <% if (account.role === 'admin') { %>
+                            <a href="/admin" class="btn btn-outline-light">Admin</a>
+                        <% } else { %>
+                            <button class="btn btn-outline-light" type="button" onclick="toggleCart()">Giỏ hàng</button>
+                        <% } %>
+                        <a href="/logout" class="btn btn-accent">Đăng xuất</a>
+                    <% } else { %>
+                        <a href="/login" class="btn btn-outline-light">Đăng nhập</a>
+                        <a href="/register" class="btn btn-accent">Đăng ký</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-card">
+                <div class="row align-items-center gy-4">
+                    <div class="col-lg-7">
+                        <p class="text-uppercase text-white mb-3" style="letter-spacing:0.18em;">Marketplace</p>
+                        <h1 class="hero-title">Mua và bán tài khoản AI với giao diện hiện đại</h1>
+                        <p class="hero-text">Marketplace AI chuyên nghiệp cho các tài khoản ChatGPT, Copilot, Midjourney và dịch vụ AI cao cấp.</p>
+                        <a href="/create" class="btn btn-accent mt-3">Đăng bán tài khoản AI</a>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="p-4 rounded-4" style="background: rgba(255,255,255,0.04); border:1px solid rgba(148,163,184,0.12);">
+                            <h5 class="text-white mb-3">Bắt đầu ngay</h5>
+                            <p class="text-white mb-0">Thêm sản phẩm mới, quản lý danh sách và xem giao diện ngay trên trang chủ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container pb-5">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+            <div>
+                <p class="text-uppercase text-white mb-1" style="letter-spacing:0.2em;">Danh sách tài khoản</p>
+                <h2 class="text-white" style="font-weight: 700;">Sản phẩm mới nhất</h2>
+            </div>
+            <a href="/create" class="btn btn-outline-light">Thêm sản phẩm</a>
+        </div>
+
+        <% if (query) { %>
+            <div class="mb-4 text-white">
+                <p class="mb-1">Kết quả tìm kiếm cho: <strong><%= query %></strong></p>
+                <p class="text-muted mb-0">Nếu không tìm thấy sản phẩm, hãy thử từ khóa khác hoặc thêm sản phẩm mới.</p>
+            </div>
+        <% } %>
+
+        <div class="row g-4">
+            <% if (!data || data.length === 0) { %>
+                <div class="col-12">
+                    <div class="product-card text-center p-5">
+                        <% if (query) { %>
+                            <p class="mb-0 text-muted">Không tìm thấy sản phẩm phù hợp với "<%= query %>".</p>
+                        <% } else { %>
+                            <p class="mb-0 text-muted">Chưa có sản phẩm nào. Hãy tạo sản phẩm đầu tiên.</p>
+                        <% } %>
+                    </div>
+                </div>
+            <% } %>
+
+            <% data.forEach(item => { %>
+                <% const imageSrc = item.image && item.image.toString().startsWith('http') ? item.image : '/upload/' + item.image %>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <img src="<%= imageSrc %>" alt="<%= item.title %>">
+                        <div class="product-body">
+                            <div class="product-name"><%= item.title %></div>
+                            <div class="product-text"><%= item.description.length > 120 ? item.description.substring(0, 120) + '...' : item.description %></div>
+                            <div class="product-price d-flex justify-content-between align-items-center gap-3">
+                                <div class="price-tag"><%= Number(item.price).toLocaleString('vi-VN') %> VNĐ</div>
+                            </div>
+                            <div class="product-actions mt-3">
+                                <% if (account && account.role === 'admin' && item._id) { %>
+                                    <a href="/edit/<%= item._id %>" class="btn btn-outline-light">Edit</a>
+                                    <a href="/delete/<%= item._id %>" class="btn btn-outline-light">Delete</a>
+                                <% } else if (account && account.role === 'customer') { %>
+                                    <button class="btn btn-accent btn-sm" onclick="addToCart('<%= item._id || item.title %>', '<%= item.title %>', <%= Number(item.price) %>, '<%= imageSrc %>')">Add to cart</button>
+                                    <button class="btn btn-outline-light btn-sm" onclick="buyNow('<%= item._id || '' %>')">Buy now</button>
+                                <% } else { %>
+                                    <a href="/login" class="btn btn-outline-light">Đăng nhập</a>
+                                    <a href="/register" class="btn btn-outline-light">Đăng ký</a>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">Giỏ hàng</h3>
+            <button class="cart-close" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Tổng cộng:</span>
+                <span id="cartTotal">0 VNĐ</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">Thanh toán</button>
+        </div>
+    </div>
+
+    <% if (account && account.role === 'customer') { %>
+        <button class="cart-toggle" id="cartToggle" onclick="toggleCart()">
+            🛒 <span id="cartBadge">0</span>
+        </button>
+    <% } %>
+
+    <!-- Xem Xu hướng Section -->
+    <section class="trending-section">
+        <div class="container py-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <p class="text-uppercase text-white mb-1" style="letter-spacing:0.2em;">Danh mục phổ biến</p>
+                    <h2 class="text-white" style="font-weight: 700;">Xem Xu hướng</h2>
+                </div>
+            </div>
+            <div class="trending-grid">
+                <div class="trending-card">
+                    <div class="trending-badge">Thịnh hành</div>
+                    <h4>ChatGPT Plus</h4>
+                    <p>Gửi prompt siêu nhanh với GPT-4 và DALL-E 3.</p>
+                    <a href="/?q=ChatGPT" class="trending-link">Xem thêm →</a>
+                </div>
+                <div class="trending-card">
+                    <div class="trending-badge">Mới</div>
+                    <h4>Midjourney Pro</h4>
+                    <p>Tài khoản AI tạo ảnh chất lượng cao.</p>
+                    <a href="/?q=Midjourney" class="trending-link">Xem thêm →</a>
+                </div>
+                <div class="trending-card">
+                    <div class="trending-badge">Yêu thích</div>
+                    <h4>GitHub Copilot</h4>
+                    <p>AI hỗ trợ code thông minh, đa ngôn ngữ.</p>
+                    <a href="/?q=Copilot" class="trending-link">Xem thêm →</a>
+                </div>
+                <div class="trending-card">
+                    <div class="trending-badge">Giảm giá</div>
+                    <h4>Adobe Firefly</h4>
+                    <p>Tạo ảnh và thiết kế AI nhanh chóng.</p>
+                    <a href="/?q=Firefly" class="trending-link">Xem thêm →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commission Banner -->
+    <section class="commission-banner">
+        <div class="container py-5">
+            <div class="commission-content">
+                <div class="commission-text">
+                    <h2>Kiếm 20% Hoa hồng trong 3 Bước</h2>
+                    <p>Bán tài khoản AI của bạn trên G2G Clone và nhận hoa hồng cao nhất thị trường. Không cần công ty, không cần xin phép, bạn là chủ!</p>
+                    <ul class="commission-list">
+                        <li><span class="badge">1</span> Đăng ký tài khoản bán hàng</li>
+                        <li><span class="badge">2</span> Thêm tài khoản AI cần bán</li>
+                        <li><span class="badge">3</span> Nhận tiền khi khách mua</li>
+                    </ul>
+                    <a href="/register" class="btn btn-accent">Bắt đầu kiếm tiền</a>
+                </div>
+                <div class="commission-icon">
+                    <div style="font-size: 80px; color: #38bdf8;">💰</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Banner -->
+    <section class="security-banner">
+        <div class="container py-5">
+            <div class="security-content">
+                <div class="security-left">
+                    <h2>Giao dịch An toàn với G2G Protect</h2>
+                    <p>Hệ thống bảo vệ mua bán được tin cậy bởi hàng triệu người dùng AI. Đảm bảo an toàn 100% hoặc hoàn tiền.</p>
+                    <div class="security-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">🛡️</span>
+                            <span>Bảo vệ Thanh toán</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Xác minh Tài khoản</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">📞</span>
+                            <span>Hỗ trợ 24/7</span>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-accent">Tìm hiểu thêm</a>
+                </div>
+                <div class="security-right">
+                    <div style="font-size: 120px; color: rgba(56, 189, 248, 0.3);">🔒</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="chat-widget" id="supportChat">
+        <button class="chat-toggle-button" onclick="toggleChat()">CSKH AI</button>
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <div>
+                    <div class="chat-header-title">Trợ lý CSKH AI</div>
+                    <small>Hỗ trợ nhanh 24/7 cho khách mua tài khoản AI</small>
+                </div>
+                <button class="chat-close" onclick="toggleChat()">×</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message bot">Chào bạn! Mình là trợ lý CSKH. Bạn có thể chọn câu hỏi nhanh hoặc gửi yêu cầu.</div>
+            </div>
+            <div class="chat-quick-list">
+                <button class="chat-quick-button" onclick="sendQuickMessage('Làm thế nào để mua tài khoản AI?')">Làm thế nào để mua tài khoản AI?</button>
+                <button class="chat-quick-button" onclick="sendQuickMessage('Cách nhận thông tin tài khoản sau khi mua?')">Cách nhận thông tin tài khoản sau khi mua?</button>
+                <button class="chat-quick-button" onclick="sendQuickMessage('Có tài khoản Copilot không?')">Có tài khoản Copilot không?</button>
+                <button class="chat-quick-button" onclick="sendQuickMessage('Chính sách bảo hành như nào?')">Chính sách bảo hành như nào?</button>
+            </div>
+            <div class="chat-actions">
+                <input id="chatInput" type="text" placeholder="Gõ câu hỏi của bạn..." onkeydown="if(event.key === 'Enter') sendChatMessage()" />
+                <button type="button" onclick="sendChatMessage()">Gửi</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="contact-footer">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="footer-card">
+                        <h3 class="footer-title">G2G Clone</h3>
+                        <p class="contact-text mb-3">Công ty dịch vụ mua bán tài khoản AI trực tuyến. Hỗ trợ khách hàng 24/7 với sản phẩm chất lượng.</p>
+                        <p class="contact-text mb-1"><strong>Hotline:</strong> 028 7300 1234</p>
+                        <p class="contact-text mb-1"><strong>Email:</strong> support@g2gclone.vn</p>
+                        <p class="contact-text mb-0"><strong>Địa chỉ:</strong> 123 Đường AI, Quận 1, TP. Hồ Chí Minh</p>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5 class="footer-title">Về chúng tôi</h5>
+                    <ul class="footer-list">
+                        <li><a class="contact-link" href="#">Giới thiệu</a></li>
+                        <li><a class="contact-link" href="#">Quy chế hoạt động</a></li>
+                        <li><a class="contact-link" href="#">Điều khoản sử dụng</a></li>
+                        <li><a class="contact-link" href="#">Sơ đồ trang web</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h5 class="footer-title">Hỗ trợ mua bán</h5>
+                    <ul class="footer-list">
+                        <li><a class="contact-link" href="#">Khuyến mãi</a></li>
+                        <li><a class="contact-link" href="#">Khách hàng thân thiết</a></li>
+                        <li><a class="contact-link" href="#">Hướng dẫn trợ giúp</a></li>
+                        <li><a class="contact-link" href="#">Bảng giá dịch vụ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="footer-title">Kết nối với chúng tôi</h5>
+                    <div class="social-links d-flex flex-wrap gap-2 mt-3">
+                        <a class="social-badge" href="#">Facebook</a>
+                        <a class="social-badge" href="#">Zalo</a>
+                        <a class="social-badge" href="#">YouTube</a>
+                        <a class="social-badge" href="#">TikTok</a>
+                        <a class="social-badge" href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom py-3 text-center">
+            © 2026 G2G Clone. Bản quyền thuộc về G2G Clone Marketplace.
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const cartToggle = document.getElementById('cartToggle')
+        const cartSidebar = document.getElementById('cartSidebar')
+        const cartItemsElement = document.getElementById('cartItems')
+        const cartTotalElement = document.getElementById('cartTotal')
+        const cartBadge = document.getElementById('cartBadge')
+
+        let cart = JSON.parse(localStorage.getItem('g2gCart') || '[]')
+        updateCartDisplay()
+
+        function saveCart() {
+            localStorage.setItem('g2gCart', JSON.stringify(cart))
+        }
+
+        function addToCart(id, title, price, image) {
+            if (!id) return
+            const item = cart.find(item => item.id === id)
+            if (item) {
+                item.quantity += 1
+            } else {
+                cart.push({ id, title, price, image, quantity: 1 })
+            }
+            saveCart()
+            updateCartDisplay()
+            alert('Đã thêm vào giỏ hàng!')
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id)
+            saveCart()
+            updateCartDisplay()
+        }
+
+        function updateQuantity(id, quantity) {
+            const item = cart.find(item => item.id === id)
+            if (!item) return
+            item.quantity = quantity
+            if (item.quantity <= 0) {
+                removeFromCart(id)
+                return
+            }
+            saveCart()
+            updateCartDisplay()
+        }
+
+        function updateCartDisplay() {
+            if (!cartItemsElement) return
+            if (cart.length === 0) {
+                cartItemsElement.innerHTML = '<div class="empty-cart">Giỏ hàng trống</div>'
+                cartTotalElement.textContent = '0 VNĐ'
+                cartBadge.textContent = '0'
+                return
+            }
+
+            let total = 0
+            let count = 0
+            cartItemsElement.innerHTML = cart.map(item => {
+                total += item.price * item.quantity
+                count += item.quantity
+                return `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.title}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.title}</div>
+                            <div class="cart-item-price">${item.price.toLocaleString('vi-VN')} VNĐ</div>
+                            <div class="cart-quantity">
+                                <button onclick="updateQuantity('${item.id}', ${item.quantity - 1})">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="updateQuantity('${item.id}', ${item.quantity + 1})">+</button>
+                                <button class="remove-btn" onclick="removeFromCart('${item.id}')">Xóa</button>
+                            </div>
+                        </div>
+                    </div>`
+            }).join('')
+
+            cartTotalElement.textContent = total.toLocaleString('vi-VN') + ' VNĐ'
+            cartBadge.textContent = count
+        }
+
+        function toggleCart() {
+            cartSidebar.classList.toggle('open')
+        }
+
+        function buyNow(productId) {
+            if (!productId) {
+                alert('Không thể mua sản phẩm này.')
+                return
+            }
+            window.location.href = '/checkout?product=' + productId
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Giỏ hàng trống!')
+                return
+            }
+            window.location.href = '/checkout'
+        }
+
+        const botFaqs = [
+            {
+                keywords: ['mua tài khoản ai', 'mua tài khoản', 'cách mua', 'như nào để mua'],
+                answer: 'Bạn chỉ cần chọn sản phẩm và nhấn "Mua ngay". Sau khi thanh toán, người bán sẽ gửi thông tin tài khoản trong vòng 1-2 giờ.'
+            },
+            {
+                keywords: ['nhận thông tin', 'thông tin tài khoản', 'sau khi mua', 'cách nhận'],
+                answer: 'Thông tin tài khoản sẽ được gửi qua email hoặc chat nội bộ. Hãy kiểm tra kỹ trong phần đơn hàng của bạn.'
+            },
+            {
+                keywords: ['copilot', 'github copilot'],
+                answer: 'Marketplace hiện có nhiều tài khoản AI, bao gồm GitHub Copilot, ChatGPT Plus, Midjourney và các dịch vụ AI khác.'
+            },
+            {
+                keywords: ['bảo hành', 'đổi/trả', 'hoàn tiền'],
+                answer: 'Chúng tôi hỗ trợ đổi/trả trong 24 giờ nếu sản phẩm không đúng mô tả. Vui lòng liên hệ CSKH để được xử lý nhanh.'
+            },
+            {
+                keywords: ['hỗ trợ', 'kỹ thuật', 'cs kh', 'cskh', 'tư vấn'],
+                answer: 'Bạn có thể gửi câu hỏi tại đây hoặc gọi hotline 028 7300 1234 để được hỗ trợ nhanh.'
+            }
+        ]
+
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox')
+            chatBox.classList.toggle('open')
+        }
+
+        function sendQuickMessage(text) {
+            processChatMessage(text)
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput')
+            const message = input.value.trim()
+            if (!message) return
+            processChatMessage(message)
+            input.value = ''
+        }
+
+        function processChatMessage(message) {
+            const messages = document.getElementById('chatMessages')
+            messages.insertAdjacentHTML('beforeend', `<div class="chat-message user">${message}</div>`)
+            messages.scrollTop = messages.scrollHeight
+
+            const answer = findBotAnswer(message)
+            setTimeout(() => {
+                messages.insertAdjacentHTML('beforeend', `<div class="chat-message bot">${answer}</div>`)
+                messages.scrollTop = messages.scrollHeight
+            }, 350)
+        }
+
+        function findBotAnswer(message) {
+            const normalized = message.replace(/[?.!]/g, '').trim().toLowerCase()
+            for (const item of botFaqs) {
+                if (item.keywords.some(keyword => normalized.includes(keyword))) {
+                    return item.answer
+                }
+            }
+            return 'Cảm ơn bạn đã hỏi! Mình sẽ gửi thông tin cho bộ phận CSKH và phản hồi ngay. Nếu cần hỗ trợ gấp, gọi hotline 028 7300 1234.'
+        }
+    </script>
+</body>
+</html>
